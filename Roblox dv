@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ROBLOX DV - Portal de Jogos</title>
+    <title>R-BLOx-DV - Portal de Jogos</title>
     <style>
         * {
             box-sizing: border-box;
@@ -12,7 +12,7 @@
             font-family: Verdana, Arial, Helvetica, sans-serif;
         }
 
-        /* Fundo inspirado na cidade clássica do Roblox de 2006 */
+        /* Fundo da cidade clássica do Roblox de 2006 */
         body {
             min-height: 100vh;
             background-color: #6ab4ff;
@@ -37,7 +37,7 @@
         }
 
         .logo-area img {
-            max-width: 260px;
+            max-width: 280px;
             width: 100%;
             height: auto;
             display: block;
@@ -177,7 +177,7 @@
             max-width: 100%;
         }
 
-        /* Grid Estilo Roblox PC (Ícone quadrado + gaveta de Play ao passar o mouse/segurar) */
+        /* Grid Estilo Roblox PC */
         .games-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
@@ -239,7 +239,7 @@
             color: #666;
         }
 
-        /* Gaveta que abre embaixo no Hover / Segurar (Estilo Roblox de PC) */
+        /* Gaveta com botão Play ao passar o mouse / segurar */
         .tile-hover-drawer {
             display: none;
             position: absolute;
@@ -368,7 +368,6 @@
             cursor: pointer;
         }
 
-        /* Banner do Jogo embaixo */
         .detail-banner-section {
             border-top: 2px solid #d0dfef;
             padding-top: 16px;
@@ -390,7 +389,7 @@
             display: block;
         }
 
-        /* Modais (Login / Registro / Publicar Jogo) */
+        /* Modais */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -505,15 +504,13 @@
 </head>
 <body>
 
-    <!-- Topo Preto com a Logo ROBLOX DV -->
+    <!-- Topo Preto com a Logo R-BLOx-DV-27-11-2026.png -->
     <header class="top-header">
         <div class="logo-area">
-            <img src="1000231662.png" alt="ROBLOX DV">
+            <img src="R-BLOx-DV-27-11-2026.png" alt="">
         </div>
 
-        <div class="auth-bar" id="authBar">
-            <!-- Preenchido via JS (Entrar / Registrar ou Usuário Logado) -->
-        </div>
+        <div class="auth-bar" id="authBar"></div>
     </header>
 
     <!-- Barra de Navegação 2006 -->
@@ -529,16 +526,14 @@
     <main class="wrapper">
         <section class="classic-box">
             <div class="box-header">
-                <span id="tituloSecao">Jogos da Comunidade - ROBLOX DV</span>
+                <span id="tituloSecao">Jogos da Comunidade - R-BLOx-DV</span>
                 <input type="text" id="campoBusca" class="search-bar" placeholder="Buscar jogo ou criador..." onkeyup="renderizarJogos()">
             </div>
 
-            <!-- Grade Inicial de Jogos -->
             <div id="gridContainer">
                 <div class="games-grid" id="listaJogos"></div>
             </div>
 
-            <!-- Visualização Completa do Jogo (Capa em cima + Banner embaixo) -->
             <div class="game-detail-view" id="detalheJogo"></div>
         </section>
     </main>
@@ -563,7 +558,7 @@
                     <div class="form-group" id="grupoAvatarRegistro" style="display: none;">
                         <label>Foto de Perfil (Opcional)</label>
                         <input type="file" id="authAvatarFile" accept="image/*" onchange="previewImagem(this, 'previewAvatar')">
-                        <img id="previewAvatar" class="preview-box" alt="Preview Avatar">
+                        <img id="previewAvatar" class="preview-box" alt="">
                     </div>
                     <button type="submit" class="btn-submit" id="authSubmitBtn">Entrar</button>
                 </form>
@@ -585,4 +580,386 @@
                 <form id="formPublicar" onsubmit="publicarJogo(event)">
                     <div class="form-group">
                         <label>Nome do Jogo *</label>
-                        <input type="text" id="jogoTitulo" required placeholder="Ex: Crossroads Clás
+                        <input type="text" id="jogoTitulo" required placeholder="Ex: Crossroads Clássico">
+                    </div>
+                    <div class="form-group">
+                        <label>Link do Jogo no Roblox *</label>
+                        <input type="url" id="jogoLink" required placeholder="https://www.roblox.com/games/...">
+                    </div>
+                    <div class="form-group">
+                        <label>Capa do Jogo / Ícone (Enviar Arquivo de Foto) *</label>
+                        <input type="file" id="jogoIconeFile" accept="image/*" required onchange="previewImagem(this, 'previewIcone')">
+                        <img id="previewIcone" class="preview-box" alt="">
+                    </div>
+                    <div class="form-group">
+                        <label>Banner do Jogo (Fica embaixo na página do jogo) *</label>
+                        <input type="file" id="jogoBannerFile" accept="image/*" required onchange="previewImagem(this, 'previewBanner')">
+                        <img id="previewBanner" class="preview-box" alt="">
+                    </div>
+                    <div class="form-group">
+                        <label>Descrição do Jogo</label>
+                        <textarea id="jogoDesc" placeholder="Fale sobre o seu jogo..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Publicar Jogo Agora</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const AVATAR_PADRAO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%236e99c9'/%3E%3Crect x='18' y='14' width='28' height='26' rx='6' fill='%23f5cd30' stroke='%23222' stroke-width='2'/%3E%3Ccircle cx='27' cy='24' r='2.5' fill='%23222'/%3E%3Ccircle cx='37' cy='24' r='2.5' fill='%23222'/%3E%3Cpath d='M26 32 Q32 37 38 32' stroke='%23222' stroke-width='2.5' fill='none'/%3E%3Crect x='14' y='42' width='36' height='22' fill='%230d69ac' stroke='%23222' stroke-width='2'/%3E%3C/svg%3E";
+
+        let modoAuth = "login";
+        let apenasMeusJogos = false;
+        let holdTimer = null;
+
+        function getUsuarios() {
+            return JSON.parse(localStorage.getItem("rbloxdv_users") || "[]");
+        }
+
+        function salvarUsuarios(lista) {
+            localStorage.setItem("rbloxdv_users", JSON.stringify(lista));
+        }
+
+        function getUsuarioLogado() {
+            return JSON.parse(localStorage.getItem("rbloxdv_session") || "null");
+        }
+
+        function setUsuarioLogado(user) {
+            if (user) {
+                localStorage.setItem("rbloxdv_session", JSON.stringify(user));
+            } else {
+                localStorage.removeItem("rbloxdv_session");
+            }
+            atualizarBarraTopo();
+        }
+
+        function getJogos() {
+            return JSON.parse(localStorage.getItem("rbloxdv_games") || "[]");
+        }
+
+        function salvarJogos(lista) {
+            localStorage.setItem("rbloxdv_games", JSON.stringify(lista));
+        }
+
+        function lerArquivoImagem(file, maxWidth = 800) {
+            return new Promise((resolve, reject) => {
+                if (!file) return resolve("");
+                const reader = new FileReader();
+                reader.onload = e => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement("canvas");
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxWidth) {
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL("image/jpeg", 0.82));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function previewImagem(input, previewId) {
+            const img = document.getElementById(previewId);
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    img.src = e.target.result;
+                    img.style.display = "block";
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function atualizarBarraTopo() {
+            const bar = document.getElementById("authBar");
+            const user = getUsuarioLogado();
+            if (user) {
+                bar.innerHTML = `
+                    <div class="user-pill">
+                        <img src="${user.avatar || AVATAR_PADRAO}" class="user-avatar-mini" alt="">
+                        <span><strong>${user.username}</strong></span>
+                    </div>
+                    <button class="btn-top btn-logout" onclick="sairConta()">Sair</button>
+                `;
+            } else {
+                bar.innerHTML = `
+                    <button class="btn-top" onclick="abrirModalAuth('login')">Entrar</button>
+                    <button class="btn-top" onclick="abrirModalAuth('register')">Registrar Conta</button>
+                `;
+            }
+        }
+
+        function abrirModalAuth(modo) {
+            alternarModoAuth(modo);
+            document.getElementById("modalAuth").style.display = "flex";
+        }
+
+        function alternarModoAuth(modo) {
+            modoAuth = modo;
+            const title = document.getElementById("authModalTitle");
+            const btn = document.getElementById("authSubmitBtn");
+            const grupoAvatar = document.getElementById("grupoAvatarRegistro");
+            const switchText = document.getElementById("switchAuthText");
+
+            if (modo === "register") {
+                title.textContent = "Registrar Nova Conta";
+                btn.textContent = "Criar Conta e Entrar";
+                grupoAvatar.style.display = "block";
+                switchText.innerHTML = `Já tem uma conta? <a onclick="alternarModoAuth('login')">Fazer login</a>`;
+            } else {
+                title.textContent = "Entrar na Conta";
+                btn.textContent = "Entrar";
+                grupoAvatar.style.display = "none";
+                switchText.innerHTML = `Não tem conta? <a onclick="alternarModoAuth('register')">Registrar agora</a>`;
+            }
+        }
+
+        async function processarAuth(e) {
+            e.preventDefault();
+            const username = document.getElementById("authUser").value.trim();
+            const password = document.getElementById("authPass").value;
+            const usuarios = getUsuarios();
+
+            if (modoAuth === "register") {
+                if (usuarios.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+                    alert("Esse nome de usuário já está registrado!");
+                    return;
+                }
+                const avatarFile = document.getElementById("authAvatarFile").files[0];
+                const avatarBase64 = avatarFile ? await lerArquivoImagem(avatarFile, 200) : "";
+
+                const novoUser = { username, password, avatar: avatarBase64 };
+                usuarios.push(novoUser);
+                salvarUsuarios(usuarios);
+                setUsuarioLogado(novoUser);
+                fecharModais();
+                document.getElementById("formAuth").reset();
+                document.getElementById("previewAvatar").style.display = "none";
+            } else {
+                const encontrado = usuarios.find(
+                    u => u.username.toLowerCase() === username.toLowerCase() && u.password === password
+                );
+                if (!encontrado) {
+                    alert("Usuário ou senha incorretos! Se ainda não tem conta, clique em Registrar.");
+                    return;
+                }
+                setUsuarioLogado(encontrado);
+                fecharModais();
+                document.getElementById("formAuth").reset();
+            }
+        }
+
+        function sairConta() {
+            setUsuarioLogado(null);
+            voltarInicio();
+        }
+
+        function abrirModalPublicar() {
+            const user = getUsuarioLogado();
+            if (!user) {
+                alert("Você precisa estar logado em uma conta para publicar jogos!");
+                abrirModalAuth("login");
+                return;
+            }
+            document.getElementById("modalPublicar").style.display = "flex";
+        }
+
+        function fecharModais() {
+            document.getElementById("modalAuth").style.display = "none";
+            document.getElementById("modalPublicar").style.display = "none";
+        }
+
+        async function publicarJogo(e) {
+            e.preventDefault();
+            const user = getUsuarioLogado();
+            if (!user) {
+                abrirModalAuth("login");
+                return;
+            }
+
+            const titulo = document.getElementById("jogoTitulo").value.trim();
+            const link = document.getElementById("jogoLink").value.trim();
+            const descricao = document.getElementById("jogoDesc").value.trim() || "Sem descrição.";
+            const iconeFile = document.getElementById("jogoIconeFile").files[0];
+            const bannerFile = document.getElementById("jogoBannerFile").files[0];
+
+            const iconeBase64 = await lerArquivoImagem(iconeFile, 450);
+            const bannerBase64 = await lerArquivoImagem(bannerFile, 960);
+
+            const novoJogo = {
+                id: Date.now(),
+                titulo,
+                link,
+                descricao,
+                icone: iconeBase64,
+                banner: bannerBase64,
+                criador: user.username
+            };
+
+            const jogos = getJogos();
+            jogos.unshift(novoJogo);
+            salvarJogos(jogos);
+
+            document.getElementById("formPublicar").reset();
+            document.getElementById("previewIcone").style.display = "none";
+            document.getElementById("previewBanner").style.display = "none";
+            fecharModais();
+            voltarInicio();
+        }
+
+        function apagarJogo(id) {
+            const user = getUsuarioLogado();
+            const jogos = getJogos();
+            const jogo = jogos.find(j => j.id === id);
+            if (!jogo || !user || jogo.criador !== user.username) {
+                alert("Apenas o criador deste jogo pode excluí-lo.");
+                return;
+            }
+            if (confirm("Deseja realmente excluir este jogo?")) {
+                salvarJogos(jogos.filter(j => j.id !== id));
+                voltarInicio();
+            }
+        }
+
+        function renderizarJogos() {
+            const container = document.getElementById("listaJogos");
+            const busca = document.getElementById("campoBusca").value.toLowerCase();
+            const user = getUsuarioLogado();
+            let jogos = getJogos();
+
+            if (apenasMeusJogos) {
+                if (!user) {
+                    container.innerHTML = `<div class="empty-state">Faça login para ver os jogos que você criou.</div>`;
+                    return;
+                }
+                jogos = jogos.filter(j => j.criador === user.username);
+            }
+
+            const filtrados = jogos.filter(j =>
+                j.titulo.toLowerCase().includes(busca) ||
+                j.criador.toLowerCase().includes(busca)
+            );
+
+            if (filtrados.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        Nenhum jogo publicado ainda. Clique no botão <strong>+</strong> no canto esquerdo para publicar o primeiro!
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = "";
+            filtrados.forEach(jogo => {
+                const tile = document.createElement("div");
+                tile.className = "roblox-tile";
+                tile.innerHTML = `
+                    <div class="tile-icon-box" onclick="abrirDetalheJogo(${jogo.id})">
+                        <img src="${jogo.icone}" alt="">
+                    </div>
+                    <div class="tile-info" onclick="abrirDetalheJogo(${jogo.id})">
+                        <div class="tile-title" title="${jogo.titulo}">${jogo.titulo}</div>
+                        <div class="tile-creator">Por @${jogo.criador}</div>
+                    </div>
+                    <div class="tile-hover-drawer">
+                        <a href="${jogo.link}" target="_blank" rel="noopener noreferrer" class="btn-play-tile" onclick="event.stopPropagation()">▶ Play</a>
+                        <button class="btn-details-link" onclick="abrirDetalheJogo(${jogo.id})">Ver página e banner</button>
+                    </div>
+                `;
+
+                tile.addEventListener("touchstart", () => {
+                    document.querySelectorAll(".roblox-tile").forEach(el => el.classList.remove("active-hold"));
+                    holdTimer = setTimeout(() => {
+                        tile.classList.add("active-hold");
+                    }, 180);
+                }, { passive: true });
+
+                tile.addEventListener("touchend", () => {
+                    clearTimeout(holdTimer);
+                });
+
+                container.appendChild(tile);
+            });
+        }
+
+        document.addEventListener("touchstart", e => {
+            if (!e.target.closest(".roblox-tile")) {
+                document.querySelectorAll(".roblox-tile").forEach(el => el.classList.remove("active-hold"));
+            }
+        }, { passive: true });
+
+        function abrirDetalheJogo(id) {
+            const jogo = getJogos().find(j => j.id === id);
+            if (!jogo) return;
+
+            const user = getUsuarioLogado();
+            const ehDono = user && user.username === jogo.criador;
+
+            document.getElementById("gridContainer").style.display = "none";
+            const detail = document.getElementById("detalheJogo");
+            detail.style.display = "block";
+            document.getElementById("tituloSecao").textContent = jogo.titulo;
+
+            detail.innerHTML = `
+                <div style="margin-bottom: 14px;">
+                    <button class="btn-top" onclick="voltarInicio()">← Voltar para Jogos</button>
+                </div>
+
+                <div class="detail-top-row">
+                    <img src="${jogo.icone}" alt="" class="detail-icon">
+                    <div class="detail-meta">
+                        <h2>${jogo.titulo}</h2>
+                        <p>Criado por <strong>@${jogo.criador}</strong></p>
+                        <p>${jogo.descricao}</p>
+                        <div class="detail-actions">
+                            <a href="${jogo.link}" target="_blank" rel="noopener noreferrer" class="btn-play-big">▶ Play</a>
+                            ${ehDono ? `<button class="btn-delete-game" onclick="apagarJogo(${jogo.id})">Excluir Meu Jogo</button>` : ""}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-banner-section">
+                    <h3>Banner do Jogo</h3>
+                    <img src="${jogo.banner}" alt="" class="detail-banner-img">
+                </div>
+            `;
+        }
+
+        function voltarInicio() {
+            apenasMeusJogos = false;
+            document.getElementById("tituloSecao").textContent = "Jogos da Comunidade - R-BLOx-DV";
+            document.getElementById("detalheJogo").style.display = "none";
+            document.getElementById("gridContainer").style.display = "block";
+            renderizarJogos();
+        }
+
+        function filtrarMeusJogos() {
+            const user = getUsuarioLogado();
+            if (!user) {
+                abrirModalAuth("login");
+                return;
+            }
+            apenasMeusJogos = true;
+            document.getElementById("tituloSecao").textContent = `Jogos Criados por @${user.username}`;
+            document.getElementById("detalheJogo").style.display = "none";
+            document.getElementById("gridContainer").style.display = "block";
+            renderizarJogos();
+        }
+
+        atualizarBarraTopo();
+        renderizarJogos();
+    </script>
+</body>
+</html>
