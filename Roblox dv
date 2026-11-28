@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +12,6 @@
             font-family: Verdana, Arial, Helvetica, sans-serif;
         }
 
-        /* Fundo da cidade clássica do Roblox de 2006 */
         body {
             min-height: 100vh;
             background-color: #6ab4ff;
@@ -23,7 +22,6 @@
             color: #222;
         }
 
-        /* Cabeçalho Preto com a Logo */
         .top-header {
             background-color: #000000;
             border-bottom: 4px solid #cc0000;
@@ -43,7 +41,6 @@
             display: block;
         }
 
-        /* Área de Conta no Topo */
         .auth-bar {
             display: flex;
             align-items: center;
@@ -91,7 +88,6 @@
             border-color: #7a1414;
         }
 
-        /* Barra Azul 2006 */
         .navbar {
             background: linear-gradient(to bottom, #6e99c9 0%, #4a77a8 100%);
             border-bottom: 2px solid #2c4d75;
@@ -116,7 +112,6 @@
             background-color: rgba(255, 255, 255, 0.22);
         }
 
-        /* Botão "+" Fixo no Canto Esquerdo */
         .fab-create {
             position: fixed;
             left: 18px;
@@ -142,7 +137,6 @@
             transform: scale(1.08);
         }
 
-        /* Container Principal */
         .wrapper {
             max-width: 1020px;
             margin: 24px auto;
@@ -177,7 +171,6 @@
             max-width: 100%;
         }
 
-        /* Grid Estilo Roblox PC */
         .games-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
@@ -239,7 +232,6 @@
             color: #666;
         }
 
-        /* Gaveta com botão Play ao passar o mouse / segurar */
         .tile-hover-drawer {
             display: none;
             position: absolute;
@@ -294,7 +286,6 @@
             cursor: pointer;
         }
 
-        /* Tela de Detalhes do Jogo (Capa em cima + Banner embaixo) */
         .game-detail-view {
             display: none;
             padding: 20px;
@@ -389,7 +380,6 @@
             display: block;
         }
 
-        /* Modais */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -504,7 +494,6 @@
 </head>
 <body>
 
-    <!-- Topo Preto com a Logo R-BLOx-DV-27-11-2026.png -->
     <header class="top-header">
         <div class="logo-area">
             <img src="R-BLOx-DV-27-11-2026.png" alt="">
@@ -513,14 +502,12 @@
         <div class="auth-bar" id="authBar"></div>
     </header>
 
-    <!-- Barra de Navegação 2006 -->
     <nav class="navbar">
         <a href="#" class="active" onclick="voltarInicio(); return false;">Início / Jogos</a>
         <a href="#" onclick="filtrarMeusJogos(); return false;">Meus Jogos Publicados</a>
         <a href="#" onclick="abrirModalPublicar(); return false;">+ Publicar Jogo</a>
     </nav>
 
-    <!-- Botão "+" fixo no canto esquerdo -->
     <button class="fab-create" title="Publicar Novo Jogo" onclick="abrirModalPublicar()">+</button>
 
     <main class="wrapper">
@@ -538,7 +525,6 @@
         </section>
     </main>
 
-    <!-- MODAL DE LOGIN / REGISTRO -->
     <div class="modal-backdrop" id="modalAuth">
         <div class="modal-box">
             <div class="modal-header">
@@ -548,12 +534,12 @@
             <div class="modal-body">
                 <form id="formAuth" onsubmit="processarAuth(event)">
                     <div class="form-group">
-                        <label>Nome de Usuário *</label>
+                        <label>Nome de Utilizador *</label>
                         <input type="text" id="authUser" required placeholder="Ex: BuilderMan2006">
                     </div>
                     <div class="form-group">
-                        <label>Senha *</label>
-                        <input type="password" id="authPass" required placeholder="Digite sua senha">
+                        <label>Palavra-passe *</label>
+                        <input type="password" id="authPass" required placeholder="Digite a palavra-passe">
                     </div>
                     <div class="form-group" id="grupoAvatarRegistro" style="display: none;">
                         <label>Foto de Perfil (Opcional)</label>
@@ -563,13 +549,12 @@
                     <button type="submit" class="btn-submit" id="authSubmitBtn">Entrar</button>
                 </form>
                 <div class="switch-auth" id="switchAuthText">
-                    Não tem conta? <a onclick="alternarModoAuth('register')">Registrar agora</a>
+                    Não tem conta? <a onclick="alternarModoAuth('register')">Registar agora</a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- MODAL DE PUBLICAR JOGO (APENAS LOGADO) -->
     <div class="modal-backdrop" id="modalPublicar">
         <div class="modal-box">
             <div class="modal-header">
@@ -587,7 +572,7 @@
                         <input type="url" id="jogoLink" required placeholder="https://www.roblox.com/games/...">
                     </div>
                     <div class="form-group">
-                        <label>Capa do Jogo / Ícone (Enviar Arquivo de Foto) *</label>
+                        <label>Capa do Jogo / Ícone (Enviar Ficheiro de Foto) *</label>
                         <input type="file" id="jogoIconeFile" accept="image/*" required onchange="previewImagem(this, 'previewIcone')">
                         <img id="previewIcone" class="preview-box" alt="">
                     </div>
@@ -696,7 +681,7 @@
             } else {
                 bar.innerHTML = `
                     <button class="btn-top" onclick="abrirModalAuth('login')">Entrar</button>
-                    <button class="btn-top" onclick="abrirModalAuth('register')">Registrar Conta</button>
+                    <button class="btn-top" onclick="abrirModalAuth('register')">Registar Conta</button>
                 `;
             }
         }
@@ -714,15 +699,15 @@
             const switchText = document.getElementById("switchAuthText");
 
             if (modo === "register") {
-                title.textContent = "Registrar Nova Conta";
+                title.textContent = "Registar Nova Conta";
                 btn.textContent = "Criar Conta e Entrar";
                 grupoAvatar.style.display = "block";
-                switchText.innerHTML = `Já tem uma conta? <a onclick="alternarModoAuth('login')">Fazer login</a>`;
+                switchText.innerHTML = `Já tem uma conta? <a onclick="alternarModoAuth('login')">Iniciar sessão</a>`;
             } else {
                 title.textContent = "Entrar na Conta";
                 btn.textContent = "Entrar";
                 grupoAvatar.style.display = "none";
-                switchText.innerHTML = `Não tem conta? <a onclick="alternarModoAuth('register')">Registrar agora</a>`;
+                switchText.innerHTML = `Não tem conta? <a onclick="alternarModoAuth('register')">Registar agora</a>`;
             }
         }
 
@@ -734,7 +719,7 @@
 
             if (modoAuth === "register") {
                 if (usuarios.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-                    alert("Esse nome de usuário já está registrado!");
+                    alert("Esse nome de utilizador já está registado!");
                     return;
                 }
                 const avatarFile = document.getElementById("authAvatarFile").files[0];
@@ -752,7 +737,7 @@
                     u => u.username.toLowerCase() === username.toLowerCase() && u.password === password
                 );
                 if (!encontrado) {
-                    alert("Usuário ou senha incorretos! Se ainda não tem conta, clique em Registrar.");
+                    alert("Utilizador ou palavra-passe incorretos! Se ainda não tem conta, clique em Registar.");
                     return;
                 }
                 setUsuarioLogado(encontrado);
@@ -769,7 +754,7 @@
         function abrirModalPublicar() {
             const user = getUsuarioLogado();
             if (!user) {
-                alert("Você precisa estar logado em uma conta para publicar jogos!");
+                alert("Tem de iniciar sessão numa conta para publicar jogos!");
                 abrirModalAuth("login");
                 return;
             }
@@ -824,10 +809,10 @@
             const jogos = getJogos();
             const jogo = jogos.find(j => j.id === id);
             if (!jogo || !user || jogo.criador !== user.username) {
-                alert("Apenas o criador deste jogo pode excluí-lo.");
+                alert("Apenas o criador deste jogo o pode eliminar.");
                 return;
             }
-            if (confirm("Deseja realmente excluir este jogo?")) {
+            if (confirm("Deseja mesmo eliminar este jogo?")) {
                 salvarJogos(jogos.filter(j => j.id !== id));
                 voltarInicio();
             }
@@ -841,7 +826,7 @@
 
             if (apenasMeusJogos) {
                 if (!user) {
-                    container.innerHTML = `<div class="empty-state">Faça login para ver os jogos que você criou.</div>`;
+                    container.innerHTML = `<div class="empty-state">Inicie sessão para ver os jogos que criou.</div>`;
                     return;
                 }
                 jogos = jogos.filter(j => j.criador === user.username);
@@ -855,7 +840,7 @@
             if (filtrados.length === 0) {
                 container.innerHTML = `
                     <div class="empty-state" style="grid-column: 1 / -1;">
-                        Nenhum jogo publicado ainda. Clique no botão <strong>+</strong> no canto esquerdo para publicar o primeiro!
+                        Ainda não há jogos publicados. Clique no botão <strong>+</strong> no canto inferior esquerdo para publicar o primeiro!
                     </div>
                 `;
                 return;
@@ -925,7 +910,7 @@
                         <p>${jogo.descricao}</p>
                         <div class="detail-actions">
                             <a href="${jogo.link}" target="_blank" rel="noopener noreferrer" class="btn-play-big">▶ Play</a>
-                            ${ehDono ? `<button class="btn-delete-game" onclick="apagarJogo(${jogo.id})">Excluir Meu Jogo</button>` : ""}
+                            ${ehDono ? `<button class="btn-delete-game" onclick="apagarJogo(${jogo.id})">Eliminar Meu Jogo</button>` : ""}
                         </div>
                     </div>
                 </div>
